@@ -1,0 +1,70 @@
+/* ================================
+   WORD / GOOGLE DOCS STYLE PAGINATION
+================================ */
+
+/* Editor viewport */
+.editor-viewport {
+  min-height: 100vh;
+  background: oklch(0.97 0 0);
+  padding: 32px 0;
+  overflow-y: auto;
+}
+
+/* Single continuous document */
+.document {
+  width: 210mm;              /* A4 width */
+  margin: 0 auto;
+  padding: 20mm;
+
+  background: white;
+  color: black;
+
+  box-shadow: 0 0 0 1px oklch(0.85 0 0);
+}
+
+/* Visual page boundaries (SCREEN ONLY) */
+@media screen {
+  .document {
+    background-image:
+      linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(297mm - 1px),
+        oklch(0.8 0 0) calc(297mm - 1px),
+        oklch(0.8 0 0) 297mm
+      );
+    background-size: 100% 297mm;
+    background-repeat: repeat-y;
+  }
+}
+
+/* Text flow */
+.document p {
+  margin-bottom: 1em;
+}
+
+/* Print pagination */
+@media print {
+  body {
+    background: white !important;
+  }
+
+  .editor-viewport {
+    padding: 0;
+  }
+
+  .document {
+    background: none;
+    box-shadow: none;
+    page-break-after: always;
+  }
+
+  .page-break {
+    page-break-after: always;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 20mm;
+}
